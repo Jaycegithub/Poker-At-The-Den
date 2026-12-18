@@ -4,6 +4,7 @@
 {% block head %}
 <link rel="preload" as="image" href="/assets/img/ali-800.webp" imagesrcset="/assets/img/ali-480.webp 480w, /assets/img/ali-800.webp 800w, /assets/img/ali-964.webp 964w" imagesizes="(max-width: 900px) 80vw, 34vw">
 <link rel="stylesheet" href="/assets/css/home.css">
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": site_url ~ "/#localbusiness", "name": site.name, "url": site_url ~ "/", "image": site_url ~ "/assets/img/og-default.jpg", "logo": site_url ~ "/assets/img/logo-dark-720.webp", "telephone": "+1-214-501-4909", "email": site.email, "address": {"@type": "PostalAddress", "streetAddress": "6320 Dalrock Rd, Suite 100", "addressLocality": "Rowlett", "addressRegion": "TX", "postalCode": "75088", "addressCountry": "US"}, "sameAs": [site.instagram, site.facebook]}|tojson }}</script>
 {% endblock %}
 {% block cta %}{% endblock %}
 {% block content %}
@@ -21,7 +22,7 @@
         <span class="h-line{% if loop.first %} is-active{% endif %}" data-line="{{ loop.index0 }}" tabindex="0"><span class="h-line__suit" aria-hidden="true">{{ icon(suit) }}</span><span class="h-line__text">{{ label }}</span></span>
         {% endfor %}
       </h2>
-      <p class="lede reveal">The Den is where serious action meets serious fun. It is a private social club for people who want more from their week: more games, more conversation, more ways to connect, and more reasons to come back.</p>
+      <p class="lede reveal">The Den is where serious action meets serious fun. It is a private social club and poker room in Rowlett, TX for people who want more from their week: more games, more conversation, more ways to connect, and more reasons to come back.</p>
       <a class="btn btn--ghost reveal" href="/about-us/">Meet the Club {{ icon('arrow') }}</a>
     </div>
     <div class="h-intro__visual reveal">
@@ -55,7 +56,7 @@
       ('Play', 'suit-spade', 'Make a game of it.', 'No Limit Hold’em, chess, dominoes, spades, and the kind of friendly competition that keeps the room moving.'),
       ('Connect', 'suit-heart', 'Meet your people.', 'A place for new faces, familiar faces, and the conversations that turn a room into a community.'),
       ('Business', 'suit-diamond', 'Bring your work here.', 'Meet a client, catch up with a colleague, or host a working session in a setting with room to think.'),
-      ('Socialize', 'suit-club', 'Stay for the evening.', 'Watch parties, mixers, member events, and a calendar built around having a reason to come back.')] %}
+      ('Socialize', 'suit-club', 'Stay for the evening.', 'Watch parties, member events, and a calendar built around having a reason to come back.')] %}
     <article class="h-card is-dark" role="listitem" style="--i:{{ loop.index0 }}">
       <div class="h-card__face">
         <span class="h-card__corner" aria-hidden="true">{{ word[0] }}{{ icon(suit) }}</span>
@@ -110,7 +111,7 @@
   <div class="h-ticker" aria-hidden="true">
     <div class="h-ticker__track">
       {% for _ in range(2) %}
-      {% for t in ['New member meet & greets', 'Singles socials', 'Member mixers', 'Watch parties', 'Trivia', 'Community nights', 'Private gatherings'] %}
+      {% for t in ['Watch parties', 'Networking events', 'Member events', 'Community events', 'Private gatherings', 'Company Christmas parties', 'Group bookings'] %}
       <span>{{ t }}</span><img class="h-ticker__bear" src="/assets/img/bear-dark-160.webp" width="160" height="160" alt="">
       {% endfor %}
       {% endfor %}
@@ -126,9 +127,10 @@
         <div class="reveal">
           <p class="eyebrow">Social &amp; events</p>
           <h2 id="social-title">Make room <span class="foil">for more.</span></h2>
-          <p class="lede">New member meet &amp; greets, singles socials, member mixers, watch parties, trivia, community nights, private gatherings, and the kind of events that make a club feel like your own.</p>
+          <p class="lede">Watch parties, networking events, member events, community events, private gatherings, company Christmas parties, group bookings, and the kind of events that make a club feel like your own.</p>
+          <p>Planning something for your group? The Den is a <a class="inline-link" href="/private-gatherings/">private event venue</a> built for gathering.</p>
           <ul class="h-events">
-            <li><a href="/community-events/">{{ icon('users') }}<span>Member socials</span></a></li>
+            <li><a href="/community-events/">{{ icon('users') }}<span>Member events</span></a></li>
             <li><a href="/private-gatherings/">{{ icon('tv') }}<span>Watch parties</span></a></li>
             <li><a href="/community-events/">{{ icon('calendar') }}<span>Community events</span></a></li>
             <li><a href="/private-gatherings/">{{ icon('glass') }}<span>Private gatherings</span></a></li>
@@ -142,14 +144,15 @@
 
 {# ================= POKER — feature band ================= #}
 <section class="h-poker is-dark" aria-labelledby="poker-title">
-  <div class="h-poker__media">{{ img('Tournaments-Hero-bg', 'A private card room with a poker table, wall sconces and The Den crest', sizes='100vw') }}</div>
+  <div class="h-poker__media">{{ img('Tournaments-Hero-bg', 'A private card room in Rowlett, TX with a poker table, wall sconces and The Den crest', sizes='100vw') }}</div>
   <div class="container h-poker__inner">
     <div class="h-poker__panel reveal">
       <p class="eyebrow">Poker at The Den</p>
       <h2 id="poker-title">A major part <span class="foil">of the story.</span></h2>
-      <p class="lede">No Limit Hold’em is one of the ways members play, compete, and find their people at The Den. For live games, waitlists, and authoritative schedule information, check PokerAtlas.</p>
+      <h3 class="h-poker__sub">Poker tournaments in Rowlett, TX</h3>
+      <p class="lede">No Limit Hold’em is one of the ways members play, compete, and find their people in The Den’s card room. For live games, waitlists, and authoritative schedule information, see the tournament schedule.</p>
       <div class="btn-row">
-        <a class="btn btn--gold" href="/tournaments/">Explore tournaments {{ icon('arrow') }}</a>
+        <a class="btn btn--gold" href="/tournaments/">See the tournament schedule {{ icon('arrow') }}</a>
         <a class="btn btn--ghost" href="/poker/">Poker at The Den</a>
       </div>
     </div>
@@ -166,7 +169,7 @@
       </div>
       <div>
         <p class="section-head__text">Meet a client. Catch up with a colleague. Hold a strategy session. Interview a candidate. Meet your networking group. The Den gives business and professional connection a more human setting.</p>
-        <div class="btn-row mt-1"><a class="btn btn--gold" href="/contact-us/">Plan a visit {{ icon('arrow') }}</a><a class="link-arrow" href="/networking/">Networking at The Den {{ icon('arrow') }}</a></div>
+        <div class="btn-row mt-1"><a class="btn btn--gold" href="/contact-us/">Plan a visit {{ icon('arrow') }}</a><a class="link-arrow" href="/networking/">Networking events {{ icon('arrow') }}</a></div>
       </div>
     </div>
     <div class="h-biz__banner reveal">{{ img('The-Den-Poker-Lounge-Image-9', 'Guests in conversation around a table in a private lounge', sizes='(max-width: 1300px) 92vw, 1240px') }}</div>
@@ -198,8 +201,8 @@
       <div class="reveal">
         <p class="eyebrow">Membership</p>
         <h2 id="member-title">One membership. <span class="foil">Many ways to belong.</span></h2>
-        <p class="lede">Membership opens the door to the full club: social games, No Limit Hold’em, networking events, member socials, watch parties, business gatherings, community programming, and eligible poker action.</p>
-        {{ m.list(['Social games', 'No Limit Hold’em', 'Networking events', 'Member socials', 'Watch parties', 'Business gatherings', 'Community programming', 'Eligible poker action'], 'list--cols mt-2') }}
+        <p class="lede">Membership opens the door to the full club: social games, No Limit Hold’em, networking events, member events, watch parties, business gatherings, community programming, and eligible poker action.</p>
+        {{ m.list(['Social games', 'No Limit Hold’em', 'Networking events', 'Member events', 'Watch parties', 'Business gatherings', 'Community programming', 'Eligible poker action'], 'list--cols mt-2') }}
         <div class="btn-row mt-3">
           <a class="btn btn--gold" href="/membership/">Explore membership {{ icon('arrow') }}</a>
           <a class="btn btn--ghost" href="/join-now/">Join Now</a>
@@ -242,6 +245,8 @@
         <p class="eyebrow">Poker at The Den</p>
         <h2 id="loc-title">Meet us <span class="foil">in Rowlett.</span></h2>
         <p>Located in the Rowlett / East Dallas / Lake Ray Hubbard area, The Den is open 7 days a week. Reach out for current hours, club details, and what’s happening next.</p>
+        <p class="h-visit__areas">Players come from Rowlett, Garland, Rockwall, Mesquite, Sachse, Wylie and Dallas.</p>
+        <p class="h-visit__hours">{{ icon('clock') }} <span>Hours: Mon to Fri from noon, Sat and Sun from 11&nbsp;AM.</span></p>
         <div class="btn-row">
           <a class="btn btn--ghost btn--sm" href="/faqs/">Read the FAQs {{ icon('arrow') }}</a>
           <a class="link-arrow" href="/explore-rowlett/">Explore Rowlett {{ icon('arrow') }}</a>

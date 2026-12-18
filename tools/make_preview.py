@@ -42,14 +42,17 @@ for a in soup.find_all("a", href=True):
         a["target"] = "_blank"
         a["rel"] = "noopener"
 
-for s in soup.find_all("script", type="application/ld+json"):
-    s.decompose()
-
 head = soup.head
 body = soup.body
 keep_head = []
 for el in head.find_all(recursive=False):
     if el.name == "title":
+        keep_head.append(str(el))
+    elif el.name == "meta" and el.get("name") != "robots" and (el.get("name") or el.get("property")):
+        keep_head.append(str(el))  # description, Open Graph, Twitter
+    elif el.name == "link" and el.get("rel") and "canonical" in el["rel"]:
+        keep_head.append(str(el))
+    elif el.name == "script" and el.get("type") == "application/ld+json":
         keep_head.append(str(el))
     elif el.name == "link" and el.get("rel") and ("stylesheet" in el["rel"] or "preconnect" in el["rel"] or "preload" in el["rel"]):
         keep_head.append(str(el))
@@ -87,7 +90,6 @@ body_html = body.decode_contents()
 page = "\n".join(keep_head) + extra + body_html + pill
 page = page.replace('"/assets/', '"assets/').replace(" /assets/", " assets/").replace(",/assets/", ",assets/")
 page = page.replace('href="https://pokerattheden.com/assets/', 'href="assets/')
-page = page.replace("<title>Home - The Den Poker Lounge</title>", "<title>The Den Redesign</title>", 1)
 page = page.encode("ascii", "xmlcharrefreplace").decode("ascii")
 with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
     fh.write(page)

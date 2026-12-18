@@ -36,10 +36,11 @@ SITE = {
     "url": SITE_URL,
     "phone": "+1 (214) 501-4909",
     "phone_href": "tel:+12145014909",
-    "email": "jamiekempf@ymail.com",
+    "email": "info@pokerattheden.com",
     "hours": "Open 7 Days a Week",
     # Home page wording; the Contact page uses "6230 Dalrock Rd., Rowlett TX 75088" (see docs/AUDIT.md).
     "address_home": "6320 Dalrock Rd, Suite 100 Rowlett, TX",
+    "address_full": "6320 Dalrock Rd, Suite 100, Rowlett, TX 75088",
     "address_contact": "6230 Dalrock Rd., Rowlett TX 75088",
     # Map query uses the address published by the Rowlett Area Chamber (matches the home page).
     "map_query": "6320 Dalrock Rd Suite 100, Rowlett, TX 75088",
@@ -60,7 +61,7 @@ NAV = [
         {"label": "Club Values", "href": "/club-values-atmosphere/"},
     ]},
     {"label": "Games", "children": [
-        {"label": "Poker", "href": "/poker/", "children": [{"label": "Play Poker Cash", "href": "/play-poker-cash/"}]},
+        {"label": "Poker", "href": "/poker/", "children": []},
         {"label": "Chess", "href": "/chess/", "children": [{"label": "Play Chess", "href": "/play-chess/"}]},
         {"label": "Dominoes", "href": "/dominoes/", "children": [{"label": "Play Dominoes", "href": "/play-dominoes/"}]},
         {"label": "Spades", "href": "/spades/", "children": [{"label": "Play Spades", "href": "/play-spades/"}]},

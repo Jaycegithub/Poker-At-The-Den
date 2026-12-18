@@ -180,7 +180,7 @@
           } else { throw new Error("rejected"); }
         })
         .catch(function () {
-          status.innerHTML = 'We couldn’t send your message just now. Please call <a href="tel:+12145014909">+1 (214) 501-4909</a> or email <a href="mailto:jamiekempf@ymail.com">jamiekempf@ymail.com</a>.';
+          status.innerHTML = 'We couldn’t send your message just now. Please call <a href="tel:+12145014909">+1 (214) 501-4909</a> or email <a href="mailto:info@pokerattheden.com">info@pokerattheden.com</a>.';
           status.className = "form-status is-err";
         })
         .then(function () { btn.disabled = false; btn.textContent = label; });

@@ -68,7 +68,7 @@
                   <span class="mega__text"><span class="mega__title">{{ c.label }}{% if not c.href %} <span class="dropdown__tag">Link pending</span>{% endif %}</span><span class="mega__desc">{{ meta[1] }}</span></span>
                 </a>
                 {% if c.children %}
-                <div class="mega__pills">{% for g in c.children %}<a class="mega__pill" href="{{ g.href }}"{% if g.href == path %} aria-current="page"{% endif %}>{{ icon('play' if g.label.startswith('Play') else 'calc') }}{{ g.label }}</a>{% endfor %}</div>
+                <div class="mega__pills">{% for g in c.children %}<a class="mega__pill" href="{{ g.href }}"{% if g.href == path %} aria-current="page"{% endif %}>{{ icon('play' if g.label.startswith('Play') else 'calc') }}{{ g.label }}{% if g.label.startswith('Play') %}<small class="mega__pill-note">free practice game</small>{% endif %}</a>{% endfor %}</div>
                 {% endif %}
               </li>
               {% endfor %}
@@ -112,7 +112,7 @@
             {% if c.href %}<li><a href="{{ c.href }}"{% if c.href == path %} aria-current="page"{% endif %}>{{ c.label }}</a></li>
             {% else %}<li><a href="#" aria-disabled="true" class="is-pending">{{ c.label }} <span class="dropdown__tag">Link pending</span></a></li>{% endif %}
             {% for g in c.children or [] %}
-            <li class="sub"><a href="{{ g.href }}"{% if g.href == path %} aria-current="page"{% endif %}>{{ g.label }}</a></li>
+            <li class="sub"><a href="{{ g.href }}"{% if g.href == path %} aria-current="page"{% endif %}>{{ g.label }}{% if g.label.startswith('Play') %} <small>· free practice game</small>{% endif %}</a></li>
             {% endfor %}
             {% endfor %}
           </ul>
@@ -155,6 +155,7 @@
         <ul class="footer-contact">
           <li>{{ icon('phone') }}<a href="{{ site.phone_href }}">{{ site.phone }}</a></li>
           <li>{{ icon('mail') }}<a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>{{ icon('pin') }}<span>{{ site.address_full }}<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=6320+Dalrock+Rd+Suite+100,+Rowlett,+TX+75088" target="_blank" rel="noopener">Get directions</a></span></li>
           <li>{{ icon('clock') }}<span>{{ site.hours }}</span></li>
           <li>{{ icon('arrow') }}<a href="/contact-us/">Contact the room</a></li>
         </ul>

@@ -946,3 +946,8 @@ body.drawer-open { overflow: hidden; }
 .mega.has-feature:has(.is-2col) { --mw: 900px; }
 .mega__pill { white-space: nowrap; }
 @media (max-width: 1240px) { .mega.has-feature:has(.is-2col) { --mw: 820px; } .mega.has-feature { grid-template-columns: minmax(0, 1fr) 210px; } }
+
+/* free practice game labels */
+.mega__pill-note { font-size: .66rem; font-weight: 500; letter-spacing: .02em; text-transform: none; opacity: .75; }
+.mega__pill-note::before { content: '· '; }
+.drawer .sub small { font-size: .78em; opacity: .7; }
