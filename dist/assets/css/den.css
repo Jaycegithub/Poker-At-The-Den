@@ -949,5 +949,6 @@ body.drawer-open { overflow: hidden; }
 
 /* free practice game labels */
 .mega__pill-note { font-size: .66rem; font-weight: 500; letter-spacing: .02em; text-transform: none; opacity: .75; }
-.mega__pill-note::before { content: '· '; }
+.mega__pill-note::before { content: '\00B7  '; }
 .drawer .sub small { font-size: .78em; opacity: .7; }
+.mega.is-single { --mw: 360px; }

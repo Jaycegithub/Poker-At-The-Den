@@ -68,7 +68,6 @@ NAV = [
     ]},
     {"label": "Poker", "children": [
         {"label": "Tournaments", "href": "/tournaments/", "children": [{"label": "ICM Calculator", "href": "/icm-calculator/"}]},
-        {"label": "PokerAtlas", "href": None},
     ]},
     {"label": "Explore Rowlett", "href": "/explore-rowlett/", "children": [
         {"label": "Places To Eat", "href": "/places-to-eat/"},

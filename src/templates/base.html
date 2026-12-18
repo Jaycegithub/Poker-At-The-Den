@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/css/den.css">
 {% block head %}{% endblock %}
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Person","Organization"],"@id":"{{ site_url }}/#person","name":"thedenpokerlounge.com","logo":{"@type":"ImageObject","@id":"{{ site_url }}/#logo","url":"{{ site_url }}/wp-content/uploads/2026/09/The-Den-Poker-Lounge-Logo-150x150.webp"}},{"@type":"WebSite","@id":"{{ site_url }}/#website","url":"{{ site_url }}","name":"thedenpokerlounge.com","publisher":{"@id":"{{ site_url }}/#person"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"{{ canonical }}#webpage","url":"{{ canonical }}","name":{{ meta.title|tojson }},{% if meta.published %}"datePublished":"{{ meta.published }}","dateModified":"{{ meta.modified }}",{% endif %}"isPartOf":{"@id":"{{ site_url }}/#website"},"inLanguage":"en-US"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"{{ site_url }}/#organization","name":"The Den Poker Lounge","logo":{"@type":"ImageObject","@id":"{{ site_url }}/#logo","url":"{{ site_url }}/wp-content/uploads/2026/09/The-Den-Poker-Lounge-Logo-150x150.webp"}},{"@type":"WebSite","@id":"{{ site_url }}/#website","url":"{{ site_url }}","name":"The Den Poker Lounge","publisher":{"@id":"{{ site_url }}/#organization"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"{{ canonical }}#webpage","url":"{{ canonical }}","name":{{ meta.title|tojson }},{% if meta.published %}"datePublished":"{{ meta.published }}","dateModified":"{{ meta.modified }}",{% endif %}"isPartOf":{"@id":"{{ site_url }}/#website"},"inLanguage":"en-US"}]}</script>
 </head>
 <body class="page-{{ path.strip('/') or 'home' }}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
           {% if item.href and item.href not in item.children|map(attribute='href')|list %}{% set _ = rows.append({'label': item.label, 'href': item.href}) %}{% endif %}
           {% for c in item.children %}{% set _ = rows.append(c) %}{% endfor %}
           {% set feat = menu_feature.get(item.label) %}
-          <div class="mega{% if feat %} has-feature{% endif %}{% if rows|length > 4 %} is-wide{% endif %}{% if loop.index >= 6 %} mega--right{% endif %}">
+          <div class="mega{% if feat %} has-feature{% endif %}{% if rows|length > 4 %} is-wide{% elif rows|length == 1 and not feat %} is-single{% endif %}{% if loop.index >= 6 %} mega--right{% endif %}">
             <ul class="mega__list{% if rows|length > 3 %} is-2col{% endif %}">
               {% for c in rows %}
               {% set meta = menu_meta.get(c.href, ('arrow', '')) %}
